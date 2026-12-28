@@ -1,0 +1,146 @@
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <h2>FIGHT<span>FLIX</span></h2>
+      <p>
+        El mejor lugar para descubrir películas de
+        peleas, artes marciales y acción.
+      </p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Explorar</h3>
+      <a href="/">Inicio</a>
+      <a href="/peliculas">Películas</a>
+      <a href="/#categorias">Categorías</a>
+      <a href="/mapa-del-sitio">Mapa del sitio</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Géneros</h3>
+      <a href="/categoria/artes-marciales">Artes marciales</a>
+      <a href="/categoria/combate">Combate</a>
+      <a href="/categoria/karate">Karate</a>
+      <a href="/categoria/kung-fu">Kung Fu</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Información</h3>
+      <a href="/#nosotros">Sobre nosotros</a>
+      <a href="/#peliculas">Nuestro catálogo</a>
+      <a href="mailto:contacto@fightflix.com">Contacto</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <h3>FIGHT<span>FLIX</span></h3>
+
+    <p>
+      © 2026 FIGHTFLIX. Proyecto académico desarrollado con Astro.
+    </p>
+
+    <p class="creditos">
+      Inspirado en las plataformas de entretenimiento cinematográfico.
+    </p>
+  </div>
+</footer>
+
+<style>
+.footer {
+  background: #080808;
+  color: #aaa;
+  padding: 55px 7% 20px;
+  border-top: 3px solid #e50914;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.footer-brand h2 {
+  color: #e50914;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.footer-brand h2 span,
+.footer-bottom h3 span {
+  color: white;
+}
+
+.footer-brand p {
+  max-width: 280px;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.footer-column h3 {
+  color: white;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.footer-column a {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.footer-column a:hover {
+  color: #e50914;
+  transform: translateX(4px);
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #333;
+  margin-top: 45px;
+  padding-top: 25px;
+}
+
+.footer-bottom h3 {
+  color: #e50914;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.footer-bottom p {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.creditos {
+  color: #666;
+}
+
+@media(max-width: 750px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+
+@media(max-width: 450px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-brand p {
+    max-width: 100%;
+  }
+}
+</style>

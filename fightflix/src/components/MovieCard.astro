@@ -1,0 +1,173 @@
+
+---
+const {
+  pelicula
+} = Astro.props;
+---
+
+<article class="movie-card">
+
+  <a href={`/pelicula/${pelicula.id}`} class="poster">
+    <img
+      src={pelicula.imagen}
+      alt={`Póster de ${pelicula.nombre}`}
+      loading="lazy"
+    />
+
+    <span class="etiqueta">ACCIÓN</span>
+
+    <div class="overlay">
+      <span class="play">▶</span>
+      <span>Ver detalles</span>
+    </div>
+  </a>
+
+  <div class="informacion">
+    <h3>{pelicula.nombre}</h3>
+
+    <div class="detalles">
+      <span>{pelicula.anio}</span>
+      <span class="separador">•</span>
+      <span>{pelicula.categoria}</span>
+    </div>
+
+    <p>{pelicula.descripcion}</p>
+
+    <a
+      href={`/pelicula/${pelicula.id}`}
+      class="boton"
+    >
+      Más información
+    </a>
+  </div>
+
+</article>
+
+<style>
+.movie-card {
+  background: #202020;
+  border-radius: 9px;
+  overflow: hidden;
+  transition: .3s ease;
+  border: 1px solid #333;
+}
+
+.movie-card:hover {
+  transform: translateY(-7px);
+  border-color: #e50914;
+  box-shadow: 0 10px 25px #0008;
+}
+
+/* POSTER */
+
+.poster {
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.poster img {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  transition: transform .4s;
+}
+
+.movie-card:hover .poster img {
+  transform: scale(1.08);
+}
+
+.etiqueta {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #e50914;
+  color: white;
+  padding: 5px 9px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* EFECTO DE HOVER */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: #0009;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  transition: .3s;
+  color: white;
+  font-weight: bold;
+}
+
+.movie-card:hover .overlay {
+  opacity: 1;
+}
+
+.play {
+  width: 48px;
+  height: 48px;
+  background: #e50914;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+/* INFORMACIÓN */
+
+.informacion {
+  padding: 15px;
+}
+
+.informacion h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.detalles {
+  display: flex;
+  gap: 8px;
+  color: #aaa;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.separador {
+  color: #e50914;
+}
+
+.informacion p {
+  color: #bbb;
+  font-size: 12px;
+  line-height: 1.6;
+  min-height: 55px;
+}
+
+.boton {
+  display: block;
+  text-align: center;
+  background: #e50914;
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 5px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.boton:hover {
+  background: #b20710;
+}
+</style>
+

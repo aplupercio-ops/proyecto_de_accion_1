@@ -1,0 +1,50 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { peliculas } from "../data/peliculas.js";
+---
+
+<Layout title="Mapa del sitio | FIGHTFLIX">
+  <Header />
+
+  <main>
+    <h1>Mapa del sitio</h1>
+    <p>Explora todas las secciones de FIGHTFLIX.</p>
+
+    <section>
+      <h2>Páginas principales</h2>
+      <a href="/">Inicio</a>
+      <a href="/peliculas">Películas</a>
+    </section>
+
+    <section>
+      <h2>Películas</h2>
+      {peliculas.map(p => (
+        <a href={`/pelicula/${p.id}`}>{p.nombre}</a>
+      ))}
+    </section>
+
+    <section>
+      <h2>Categorías</h2>
+      {[...new Set(peliculas.map(p => p.categoria))].map(c => (
+        <a href={`/categoria/${c.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "-")}`}>
+          {c}
+        </a>
+      ))}
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  main { padding: 50px 8%; min-height: 70vh; }
+  h1 { color: #e50914; margin-bottom: 12px; }
+  h2 { margin: 25px 0 12px; }
+  p { color: #bbb; }
+  section { display: flex; flex-direction: column; gap: 12px; }
+  a { color: #ddd; text-decoration: none; }
+  a:hover { color: #e50914; }
+</style>

@@ -1,0 +1,648 @@
+
+---
+import { peliculas } from "../data/peliculas.js";
+---
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FIGHTFLIX, las mejores películas de peleas y artes marciales." />
+  <title>FIGHTFLIX | Películas de Acción</title>
+</head>
+
+<body>
+
+  <!-- ENCABEZADO -->
+  <header class="navbar">
+    <a href="/" class="logo">FIGHT<span>FLIX</span></a>
+
+    <nav>
+      <a href="/">Inicio</a>
+      <a href="#peliculas">Películas</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+
+    <div class="usuario">
+      <span>🥊</span>
+    </div>
+  </header>
+
+  <!-- PORTADA PRINCIPAL -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="destacado">PELÍCULA DESTACADA</span>
+
+      <h1>EL MUNDO DE<br />LAS PELEAS</h1>
+
+      <p>
+        Descubre las mejores películas de Bruce Lee,
+        Jackie Chan, Jean-Claude Van Damme y muchos
+        más protagonistas de las artes marciales.
+      </p>
+
+      <div class="botones">
+        <a href="#peliculas" class="btn-principal">
+          ▶ Explorar películas
+        </a>
+
+        <a href="#categorias" class="btn-secundario">
+          Más información
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PELÍCULAS -->
+  <main>
+
+    <section class="seccion" id="peliculas">
+      <div class="titulo-seccion">
+        <h2>Películas de peleas y acción</h2>
+        <span>Descubre nuestro catálogo</span>
+      </div>
+
+      <!-- BUSCADOR -->
+      <div class="buscador">
+        <input
+          type="search"
+          id="buscar"
+          placeholder="Buscar películas..."
+          aria-label="Buscar películas"
+        />
+      </div>
+
+      <!-- CATÁLOGO -->
+      <div class="catalogo" id="catalogo">
+
+        {peliculas.map((pelicula) => (
+          <article
+            class="card"
+            data-nombre={pelicula.nombre.toLowerCase()}
+            data-categoria={pelicula.categoria.toLowerCase()}
+          >
+            <div class="poster">
+              <img
+                src={pelicula.imagen}
+                alt={`Póster de ${pelicula.nombre}`}
+                loading="lazy"
+              />
+
+              <span class="etiqueta">ACCIÓN</span>
+            </div>
+
+            <div class="info">
+              <h3>{pelicula.nombre}</h3>
+
+              <p class="categoria">
+                {pelicula.categoria}
+              </p>
+
+              <p class="descripcion">
+                {pelicula.descripcion}
+              </p>
+
+              <a href={`/pelicula/${pelicula.id}`} class="ver-mas">
+                Ver detalles →
+              </a>
+            </div>
+          </article>
+        ))}
+
+      </div>
+
+      <p id="sin-resultados" hidden>
+        No se encontraron películas.
+      </p>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section class="categorias" id="categorias">
+      <h2>Explora por categorías</h2>
+
+      <div class="categorias-grid">
+        <a href="#peliculas" data-filtro="artes marciales">
+          🥋 Artes marciales
+        </a>
+
+        <a href="#peliculas" data-filtro="muay thai">
+          🥊 Muay Thai
+        </a>
+
+        <a href="#peliculas" data-filtro="combate">
+          👊 Combate
+        </a>
+
+        <a href="#peliculas" data-filtro="karate">
+          🔥 Karate
+        </a>
+
+        <a href="#peliculas" data-filtro="kung fu">
+          ⚡ Kung Fu
+        </a>
+
+        <a href="#peliculas" data-filtro="mma">
+          🏆 MMA
+        </a>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section class="nosotros" id="nosotros">
+      <h2>Bienvenido a FIGHTFLIX</h2>
+
+      <p>
+        FIGHTFLIX es un proyecto dedicado a los amantes
+        del cine de acción, las artes marciales y las
+        grandes historias de combate.
+      </p>
+
+      <p>
+        Disfruta descubriendo películas protagonizadas
+        por grandes leyendas del cine.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <h2>FIGHT<span>FLIX</span></h2>
+
+    <p>Tu mundo de películas de peleas y acción.</p>
+
+    <div class="footer-links">
+      <a href="/">Inicio</a>
+      <a href="#peliculas">Películas</a>
+      <a href="#categorias">Categorías</a>
+    </div>
+
+    <p class="copyright">
+      © 2026 FIGHTFLIX | Proyecto académico desarrollado con Astro.
+    </p>
+
+    <small>
+      Los pósteres se utilizan con fines de presentación académica.
+    </small>
+  </footer>
+
+  <!-- BUSCADOR Y FILTROS -->
+  <script>
+    const buscar = document.querySelector("#buscar");
+    const tarjetas = document.querySelectorAll(".card");
+    const sinResultados = document.querySelector("#sin-resultados");
+
+    function filtrarPeliculas(texto) {
+      let visibles = 0;
+
+      tarjetas.forEach((tarjeta) => {
+        const nombre = tarjeta.dataset.nombre;
+        const categoria = tarjeta.dataset.categoria;
+
+        const coincide =
+          nombre.includes(texto) ||
+          categoria.includes(texto);
+
+        tarjeta.hidden = !coincide;
+
+        if (coincide) visibles++;
+      });
+
+      sinResultados.hidden = visibles > 0;
+    }
+
+    buscar.addEventListener("input", () => {
+      filtrarPeliculas(buscar.value.toLowerCase().trim());
+    });
+
+    document.querySelectorAll("[data-filtro]").forEach((boton) => {
+      boton.addEventListener("click", () => {
+        const filtro = boton.dataset.filtro;
+        buscar.value = filtro;
+        filtrarPeliculas(filtro);
+      });
+    });
+  </script>
+
+</body>
+</html>
+
+<style>
+/* CONFIGURACIÓN GENERAL */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #141414;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ENCABEZADO */
+
+.navbar {
+  width: 100%;
+  height: 75px;
+  background: #090909;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 6%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  color: #e50914;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: white;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #ddd;
+  font-size: 14px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: #e50914;
+}
+
+.usuario {
+  font-size: 25px;
+}
+
+/* PORTADA */
+
+.hero {
+  min-height: 470px;
+  display: flex;
+  align-items: center;
+  padding: 60px 8%;
+
+  background:
+    linear-gradient(90deg, #111 5%, #111d 55%, transparent),
+    linear-gradient(0deg, #141414, transparent 60%),
+    url("/imagenes/curse-of-the-dragon.jpg")
+    center 30% / cover;
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.destacado {
+  color: #e50914;
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-size: 55px;
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.hero p {
+  color: #ddd;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+.botones {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.btn-principal,
+.btn-secundario {
+  text-decoration: none;
+  padding: 13px 20px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.btn-principal {
+  background: #e50914;
+  color: white;
+}
+
+.btn-principal:hover {
+  background: #b20710;
+}
+
+.btn-secundario {
+  background: #ffffff30;
+  color: white;
+}
+
+.btn-secundario:hover {
+  background: #ffffff50;
+}
+
+/* SECCIÓN DE PELÍCULAS */
+
+.seccion {
+  padding: 45px 6%;
+}
+
+.titulo-seccion {
+  margin-bottom: 25px;
+}
+
+.titulo-seccion h2 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.titulo-seccion span {
+  color: #aaa;
+  font-size: 14px;
+}
+
+/* BUSCADOR */
+
+.buscador {
+  margin-bottom: 30px;
+}
+
+.buscador input {
+  width: 100%;
+  max-width: 420px;
+  padding: 14px;
+  background: #252525;
+  border: 1px solid #444;
+  border-radius: 6px;
+  color: white;
+  outline: none;
+  font-size: 15px;
+}
+
+.buscador input:focus {
+  border-color: #e50914;
+}
+
+/* TARJETAS */
+
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #222;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 8px 25px #0008;
+}
+
+.card[hidden] {
+  display: none;
+}
+
+.poster {
+  position: relative;
+}
+
+.poster img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+.etiqueta {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #e50914;
+  padding: 5px 9px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.info {
+  padding: 14px;
+}
+
+.info h3 {
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+
+.categoria {
+  color: #e50914;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.descripcion {
+  color: #bbb;
+  font-size: 12px;
+  line-height: 1.5;
+  min-height: 55px;
+}
+
+.ver-mas {
+  display: inline-block;
+  margin-top: 12px;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.ver-mas:hover {
+  color: #e50914;
+}
+
+#sin-resultados {
+  color: #aaa;
+  padding: 20px 0;
+}
+
+/* CATEGORÍAS */
+
+.categorias {
+  padding: 45px 6%;
+  background: #1b1b1b;
+}
+
+.categorias h2 {
+  margin-bottom: 25px;
+  font-size: 27px;
+}
+
+.categorias-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.categorias-grid a {
+  padding: 25px;
+  background: #292929;
+  border-radius: 7px;
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  transition: .3s;
+}
+
+.categorias-grid a:hover {
+  background: #e50914;
+  transform: translateY(-4px);
+}
+
+/* NOSOTROS */
+
+.nosotros {
+  padding: 55px 8%;
+  text-align: center;
+}
+
+.nosotros h2 {
+  margin-bottom: 20px;
+  color: #e50914;
+}
+
+.nosotros p {
+  max-width: 700px;
+  margin: 12px auto;
+  line-height: 1.7;
+  color: #bbb;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+  background: #080808;
+  padding: 40px 6%;
+  text-align: center;
+  color: #aaa;
+}
+
+footer h2 {
+  color: #e50914;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+footer h2 span {
+  color: white;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 25px 0;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-links a:hover {
+  color: #e50914;
+}
+
+.copyright {
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+/* TABLETS */
+
+@media (max-width: 1100px) {
+  .catalogo {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+  .navbar {
+    height: auto;
+    padding: 18px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    min-height: 390px;
+    padding: 35px 6%;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .catalogo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .poster img {
+    height: 230px;
+  }
+
+  .categorias-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .categorias-grid a {
+    padding: 17px 10px;
+    font-size: 13px;
+  }
+}
+</style>

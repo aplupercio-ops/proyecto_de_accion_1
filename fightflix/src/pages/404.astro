@@ -1,0 +1,51 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout titulo="Página no encontrada | FightFlix">
+  <main class="error">
+    <h1>404</h1>
+    <h2>¡Ups! Película no encontrada</h2>
+    <p>La página que buscas no existe o fue movida.</p>
+    <a href="/">Volver al inicio</a>
+  </main>
+</Layout>
+
+<style>
+  .error {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: #111;
+    color: white;
+  }
+
+  h1 {
+    font-size: 100px;
+    color: #e50914;
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  p {
+    color: #ccc;
+  }
+
+  a {
+    background: #e50914;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+</style>
+</Layout>
+

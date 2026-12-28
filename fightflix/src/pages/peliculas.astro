@@ -1,0 +1,55 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MovieCard from "../components/MovieCard.astro";
+import { peliculas } from "../data/peliculas.js";
+---
+
+<Layout title="Películas | FIGHTFLIX">
+  <Header />
+
+  <main>
+    <section class="encabezado">
+      <h1>Catálogo de películas</h1>
+      <p>Descubre nuestras películas de acción y artes marciales.</p>
+    </section>
+
+    <section class="catalogo">
+      {peliculas.map((pelicula) => (
+        <MovieCard pelicula={pelicula} />
+      ))}
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  main {
+    min-height: 70vh;
+    padding-bottom: 60px;
+  }
+
+  .encabezado {
+    padding: 55px 6% 30px;
+  }
+
+  h1 {
+    color: #e50914;
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: #bbb;
+  }
+
+  .catalogo {
+    padding: 20px 6%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+  }
+</style>

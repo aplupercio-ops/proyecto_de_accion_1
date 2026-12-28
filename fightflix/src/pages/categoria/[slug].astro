@@ -1,0 +1,33 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import MovieCard from "../../components/MovieCard.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { peliculas } from "../../data/peliculas.js";
+
+export function getStaticPaths() {
+  const categorias = [
+    ...new Set(peliculas.map((pelicula) => pelicula.categoria))
+  ];
+
+  return categorias.map((categoria) => {
+    const slug = categoria
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, "-");
+
+    return {
+      params: { slug },
+      props: { categoria }
+    };
+  });
+}
+
+const { categoria } = Astro.props;
+
+const resultados = peliculas.filter(
+  (pelicula) => pelicula.categoria === categoria
+);
+---
